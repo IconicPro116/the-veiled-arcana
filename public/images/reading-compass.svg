@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="50%" r="58%">
+      <stop offset="0%" stop-color="#b69a5d" stop-opacity="0.24"/>
+      <stop offset="55%" stop-color="#171519" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#080808" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="1000" fill="#080808"/>
+  <rect width="800" height="1000" fill="url(#g)"/>
+  <g stroke="#b69a5d" fill="none" opacity="0.55">
+    <circle cx="400" cy="500" r="220" stroke-width="1"/>
+    <circle cx="400" cy="500" r="180" stroke-width="0.6" stroke-dasharray="3 9"/>
+    <circle cx="400" cy="500" r="115" stroke-width="0.9"/>
+    <polygon points="400,295 577,602 223,602" stroke-width="0.9"/>
+    <polygon points="400,705 577,398 223,398" stroke-width="0.9"/>
+    <circle cx="400" cy="500" r="14" stroke-width="1.2"/>
+  </g>
+</svg>

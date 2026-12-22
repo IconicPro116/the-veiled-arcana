@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200">
+  <defs>
+    <radialGradient id="seam" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#f0d9a4" stop-opacity="0.22"/>
+      <stop offset="40%" stop-color="#421a27" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#080808" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#070709"/>
+      <stop offset="48%" stop-color="#141115"/>
+      <stop offset="50%" stop-color="#2a2117"/>
+      <stop offset="52%" stop-color="#141115"/>
+      <stop offset="100%" stop-color="#070709"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="1200" fill="url(#wood)"/>
+  <rect width="1200" height="1200" fill="url(#seam)"/>
+  <g stroke="#b69a5d" fill="none" opacity="0.28">
+    <rect x="70" y="70" width="460" height="1060" stroke-width="1.5"/>
+    <rect x="95" y="95" width="410" height="1010" stroke-width="0.7"/>
+    <rect x="670" y="70" width="460" height="1060" stroke-width="1.5"/>
+    <rect x="695" y="95" width="410" height="1010" stroke-width="0.7"/>
+    <circle cx="300" cy="600" r="170" stroke-width="1"/>
+    <circle cx="300" cy="600" r="130" stroke-width="0.6" stroke-dasharray="4 8"/>
+    <circle cx="900" cy="600" r="170" stroke-width="1"/>
+    <circle cx="900" cy="600" r="130" stroke-width="0.6" stroke-dasharray="4 8"/>
+    <path d="M120 260 Q300 180 480 260 M120 940 Q300 1020 480 940" stroke-width="0.9"/>
+    <path d="M720 260 Q900 180 1080 260 M720 940 Q900 1020 1080 940" stroke-width="0.9"/>
+  </g>
+  <line x1="600" y1="0" x2="600" y2="1200" stroke="#f0d9a4" stroke-width="2" opacity="0.45"/>
+</svg>

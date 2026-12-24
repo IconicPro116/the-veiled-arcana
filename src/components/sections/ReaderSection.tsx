@@ -1,7 +1,7 @@
 "use client";
 
 import Reveal from "@/components/Reveal";
-import { reader } from "@/config/site";
+import { asset, reader } from "@/config/site";
 
 export default function ReaderSection() {
   return (
@@ -19,7 +19,7 @@ export default function ReaderSection() {
             <figure className="relative">
               <div className="relative overflow-hidden border border-gold/25">
                 <img
-                  src={reader.portrait}
+                  src={asset(reader.portrait)}
                   alt={reader.portraitAlt}
                   loading="lazy"
                   decoding="async"

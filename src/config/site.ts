@@ -14,6 +14,9 @@
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+export const asset = (path: string) => `${BASE_PATH}${path}`;
+
 export type ReadingFormat = "Video call" | "Voice call" | "Chat" | "In person";
 
 export interface Reading {

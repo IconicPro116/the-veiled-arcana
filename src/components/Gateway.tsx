@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { copy } from "@/config/site";
+import { asset, copy } from "@/config/site";
 
 const SEEN_KEY = "va:gateway-seen";
 const NOOP = () => {};
@@ -211,14 +211,22 @@ export default function Gateway({ onDone = NOOP }: { onDone?: () => void }) {
         <div
           ref={leftRef}
           className="door door-left"
-          style={{ transformOrigin: "left center", transform: "rotateY(0deg)" }}
+          style={{
+            transformOrigin: "left center",
+            transform: "rotateY(0deg)",
+            backgroundImage: `linear-gradient(180deg, rgba(8, 8, 8, 0.72), rgba(8, 8, 8, 0.18) 35%, rgba(8, 8, 8, 0.55)), url("${asset("/images/gateway-doors.svg")}")`,
+          }}
         >
           <Sigil side="left" />
         </div>
         <div
           ref={rightRef}
           className="door door-right"
-          style={{ transformOrigin: "right center", transform: "rotateY(0deg)" }}
+          style={{
+            transformOrigin: "right center",
+            transform: "rotateY(0deg)",
+            backgroundImage: `linear-gradient(180deg, rgba(8, 8, 8, 0.72), rgba(8, 8, 8, 0.18) 35%, rgba(8, 8, 8, 0.55)), url("${asset("/images/gateway-doors.svg")}")`,
+          }}
         >
           <Sigil side="right" />
         </div>

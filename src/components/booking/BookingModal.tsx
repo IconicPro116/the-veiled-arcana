@@ -73,14 +73,30 @@ export default function BookingModal() {
 
   const reading = useMemo(() => readings.find((r) => r.id === readingId), [readingId]);
 
-  /* load configured capabilities once */
+  /* load configured capabilities once (fall back to static config on static hosts) */
   useEffect(() => {
     if (!isOpen) return;
     let alive = true;
+    const fallback: ApiConfig = {
+      mode: booking.mode,
+      externalLink: booking.mode === "external" ? booking.externalLink : null,
+      timezone: booking.timezone,
+      timezoneLabel: booking.timezoneLabel,
+      slotTimes: [...booking.slotTimes],
+      horizonDays: booking.horizonDays,
+      calendarConfigured: false,
+      calendarProvider: "none",
+      payment: { provider: "none", configured: false, publicKey: null },
+      emailConfigured: false,
+    };
     fetch("/api/booking")
-      .then((r) => r.json())
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error("unavailable"))))
       .then((d: ApiConfig) => alive && setConfig(d))
-      .catch(() => alive && setConfigError("Booking configuration could not be loaded. Please retry."));
+      .catch(() => {
+        if (!alive) return;
+        setConfigError(null);
+        setConfig(fallback);
+      });
     return () => {
       alive = false;
     };
@@ -153,8 +169,24 @@ export default function BookingModal() {
           website: honeypot,
         }),
       });
+      if (!res.ok) {
+        const msg =
+          res.status === 404 || res.status === 405
+            ? "Static preview mode — live booking submissions require a server & PostgreSQL database."
+            : undefined;
+        let dataError: string | undefined;
+        try {
+          const data = (await res.json()) as { error?: string };
+          dataError = data.error;
+        } catch {
+          /* non-JSON response on static host */
+        }
+        setErrors({ form: msg ?? dataError ?? "Something went wrong. Please try again." });
+        setSubmitting(false);
+        return;
+      }
       const data = (await res.json()) as Result & { ok: boolean; error?: string };
-      if (!res.ok || !data.ok) {
+      if (!data.ok) {
         setErrors({ form: data.error ?? "Something went wrong. Please try again." });
         setSubmitting(false);
         return;

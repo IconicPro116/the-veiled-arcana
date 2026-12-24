@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import CardBack from "@/components/CardBack";
-import { copy, site } from "@/config/site";
+import { asset, copy, site } from "@/config/site";
 import { useBooking } from "@/components/booking/BookingContext";
 
 const LINES = ["There is more", "to your story."];
@@ -51,7 +51,7 @@ export default function Hero() {
       {/* chamber photograph, dissolved into the dark */}
       <div aria-hidden="true" className="absolute inset-0 -z-10">
         <img
-          src="/images/reading-room.jpg"
+          src={asset("/images/reading-room.jpg")}
           alt=""
           loading="eager"
           decoding="async"

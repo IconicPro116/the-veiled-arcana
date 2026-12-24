@@ -1,7 +1,7 @@
 "use client";
 
 import Reveal from "@/components/Reveal";
-import { readings } from "@/config/site";
+import { asset, readings } from "@/config/site";
 import { useBooking } from "@/components/booking/BookingContext";
 
 const ROMAN = ["I", "II", "III", "IV"];
@@ -37,7 +37,7 @@ export default function ReadingRoom() {
                   {/* plate */}
                   <div className="relative h-56 overflow-hidden md:h-full md:min-h-[320px] md:[direction:ltr]">
                     <img
-                      src={r.image}
+                      src={asset(r.image)}
                       alt=""
                       loading="lazy"
                       decoding="async"
